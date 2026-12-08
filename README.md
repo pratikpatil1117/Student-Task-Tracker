@@ -1,16 +1,54 @@
-# Daylight
+# Student Task & Streak Tracker
 
-A responsive student task and streak tracker built with Vite, React, TypeScript, Tailwind CSS, Framer Motion, Lucide, and Supabase.
+A calm, low-glare **Spatial UI** productivity web app built for students to manage **Daily**, **Weekly**, and **Monthly** tasks, earn credits, and build consistent study streaks backed by **Supabase**.
 
-## Run locally
+---
 
-1. Install Node.js 20 or newer.
-2. Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from your Supabase project's API settings.
-3. In the Supabase SQL Editor, run [`supabase/schema.sql`](./supabase/schema.sql).
-4. In Supabase **Authentication → Providers**, enable Google and add your Google OAuth client ID and secret.
-5. In **Authentication → URL Configuration**, set the local development URL (usually `http://localhost:5173`) and the deployed site URL as allowed redirect URLs.
-6. Run `npm install`, then `npm run dev`.
+## Key Features
 
-The app uses Supabase Auth for Google sign-in and Postgres for profiles, tasks, credits, and calendar logs. Completion, task creation/deletion, and daily streak calculations use database functions so each related update is applied transactionally. Row Level Security policies scope table access to the signed-in user.
+- **Cadence-Based Task Management:** Organize tasks into **Daily** (`+10` credits), **Weekly** (`+30` credits), and **Monthly** (`+75` credits) tabs with instant add, edit, complete, and delete actions.
+- **75% Daily Streak Engine:** Completing **75% or more** of your daily tasks marks the day as **Goal Met** and increments your streak. Missing the 75% threshold resets the active streak to `0`.
+- **Interactive Tracking Calendar:** Monthly calendar color-coded by daily status (**Warm Sunset Peach** for Goal Met, **Powder Blue** for partial progress). Click any date to inspect completed tasks, completion percentage, and credits earned.
+- **Google (Gmail) Authentication:** Secure one-click sign-in via Supabase Google OAuth, with all tasks, credits, and streak logs isolated per user via Row Level Security (RLS).
+- **Responsive Across Devices:** Adaptive layouts for **laptop** (`1024px+`), **tablet** (`768px–1023px`), and **mobile** (`<768px` with bottom navigation and `44px+` touch targets).
 
-For production, add the deployed domain to Supabase's allowed redirect URLs, configure Google OAuth's authorized origins and redirect URI using the callback URL shown by Supabase, deploy the Vite `dist` folder, and provide the two `VITE_SUPABASE_*` variables through the hosting provider's environment configuration. Never use a Supabase service-role key in the browser.
+---
+
+## Design System (Spatial UI)
+
+Designed for long study sessions with soft contrast and zero harsh black glare:
+
+| Role | Color | Hex |
+| :--- | :--- | :--- |
+| App Canvas | Soft Lavender White | `#F5F3FA` |
+| Primary Accent & Tabs | Powder Blue | `#A9C8E2` |
+| Streak & 75% Goal Highlight | Warm Sunset Peach | `#F9CBB2` |
+| Primary Typography | Deep Slate Charcoal | `#232936` |
+| Secondary Text | Muted Slate | `#525D70` |
+
+- **Surfaces:** Translucent frost-white cards (`rgba(255, 255, 255, 0.78)`) with `backdrop-filter: blur(12px)` and hairline borders.
+- **Motion:** Subtle Framer Motion transitions (card entrance float, spring checkmark, numeric credit roll-up, and a soft peach glow pulse when crossing 75%).
+
+---
+
+## Tech Stack
+
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS
+- **Animations & Icons:** Framer Motion, Lucide React
+- **Backend & Auth:** Supabase (PostgreSQL, Row Level Security, Google OAuth)
+
+---
+
+## Getting Started
+
+### 1. Prerequisites
+- Node.js `18+` and `npm`
+- A [Supabase](https://supabase.com/) project with:
+  - **Data API**, **Automatic API access**, and **Automatic RLS** enabled
+  - **Google OAuth** enabled under **Authentication → Providers → Google**
+
+### 2. Clone & Install
+```bash
+git clone <your-repo-url>
+cd <your-project-folder>
+npm install
