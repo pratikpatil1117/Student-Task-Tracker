@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Clock3 } from 'lucide-react';
 
 function getTimeOfDay(hour: number): string {
   if (hour >= 5 && hour < 12) return 'Morning';
@@ -30,7 +31,7 @@ export default function RealTimeWatch() {
           strokeDasharray={`${(dayProgress / 100) * 113.1} 113.1`}
         />
       </svg>
-      <span className="watch-face" aria-hidden="true">◷</span>
+      <span className="watch-face" aria-hidden="true"><Clock3 size={16} /></span>
       <span className="watch-copy">
         <time className="watch-time" dateTime={now.toISOString()}>
           {now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}

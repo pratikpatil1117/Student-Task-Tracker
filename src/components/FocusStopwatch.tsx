@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ArrowLeft, Check, Clock3, Flag, Maximize2, Pause, Play, RotateCcw, Timer, X } from 'lucide-react';
 
 type TimerMode = 'stopwatch' | 'focus';
@@ -13,13 +13,13 @@ const PRESETS = [25, 50] as const;
 const RADIUS = 118;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-function formatTime(milliseconds: number, includeCentiseconds = true): string {
-  const centiseconds = Math.floor(milliseconds / 10) % 100;
+function formatTime(milliseconds: number, includeMilliseconds = true): string {
+  const millisecondsPart = Math.floor(milliseconds) % 1000;
   const seconds = Math.floor(milliseconds / 1000) % 60;
   const minutes = Math.floor(milliseconds / 60_000) % 60;
   const hours = Math.floor(milliseconds / 3_600_000);
   const base = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-  return includeCentiseconds ? `${base}.${String(centiseconds).padStart(2, '0')}` : base;
+  return includeMilliseconds ? `${base}.${String(millisecondsPart).padStart(3, '0')}` : base;
 }
 
 export default function FocusStopwatch({ onClose }: { onClose: () => void }) {
@@ -68,6 +68,7 @@ export default function FocusStopwatch({ onClose }: { onClose: () => void }) {
         onClose();
         return;
       }
+      if (event.repeat) return;
       if (isEditing || event.metaKey || event.ctrlKey || event.altKey) return;
       if (event.code === 'Space') {
         event.preventDefault();

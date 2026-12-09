@@ -1,6 +1,6 @@
 # Student Task & Streak Tracker
 
-A calm, low-glare **Spatial UI** productivity web app built for students to manage **Daily**, **Weekly**, and **Monthly** tasks, earn credits, and build consistent study streaks backed by **Supabase**.
+A responsive student productivity app for **Daily**, **Weekly**, and **Monthly** tasks, focus sessions, earned credits, and consistent study streaks backed by **Supabase**.
 
 ---
 
@@ -8,26 +8,32 @@ A calm, low-glare **Spatial UI** productivity web app built for students to mana
 
 - **Cadence-Based Task Management:** Organize tasks into **Daily** (`+10` credits), **Weekly** (`+30` credits), and **Monthly** (`+75` credits) tabs with instant add, edit, complete, and delete actions.
 - **75% Daily Streak Engine:** Completing **75% or more** of your daily tasks marks the day as **Goal Met** and increments your streak. Missing the 75% threshold resets the active streak to `0`.
-- **Interactive Tracking Calendar:** Monthly calendar color-coded by daily status (**Warm Sunset Peach** for Goal Met, **Powder Blue** for partial progress). Click any date to inspect completed tasks, completion percentage, and credits earned.
+- **Interactive Tracking Calendar:** Monthly calendar distinguishes goal-met, partial, and inactive days using the dark theme's restrained Cherry Red and Smoke Grey indicators. Click any date to inspect completed tasks, completion percentage, and credits earned.
+- **Focus Stopwatch:** Full-screen precision stopwatch and 25/50-minute focus timer with keyboard controls and lap splits. Timer sessions run entirely in the browser.
+- **Live Local Clock:** Header watch shows the local time, date, and time-of-day progress.
+- **Motivational Quotes:** A locally bundled collection rotates daily and can be cycled manually; no quote API is used.
+- **Professional Daylight Identity:** Shared inline SVG logo and matching favicon.
 - **Google (Gmail) Authentication:** Secure one-click sign-in via Supabase Google OAuth, with all tasks, credits, and streak logs isolated per user via Row Level Security (RLS).
 - **Responsive Across Devices:** Adaptive layouts for **laptop** (`1024px+`), **tablet** (`768px–1023px`), and **mobile** (`<768px` with bottom navigation and `44px+` touch targets).
 
 ---
 
-## Design System (Spatial UI)
+## Design System (Dark Soft UI)
 
-Designed for long study sessions with soft contrast and zero harsh black glare:
+The app uses a matte-black neumorphic surface system with soft raised/inset shadows, restrained Cherry Red accents, and Smoke Grey typography:
 
 | Role | Color | Hex |
 | :--- | :--- | :--- |
-| App Canvas | Soft Lavender White | `#F5F3FA` |
-| Primary Accent & Tabs | Powder Blue | `#A9C8E2` |
-| Streak & 75% Goal Highlight | Warm Sunset Peach | `#F9CBB2` |
-| Primary Typography | Deep Slate Charcoal | `#232936` |
-| Secondary Text | Muted Slate | `#525D70` |
+| App Canvas | Jet Black | `#0B0B0C` |
+| Elevated Surface | Graphite | `#151517` |
+| Secondary Surface | Graphite | `#1C1C1F` |
+| Primary Accent | Cherry Red | `#C8102E` |
+| Primary Typography | Soft White | `#F5F5F5` |
+| Secondary Text | Smoke Grey | `#8A8D93` |
 
-- **Surfaces:** Translucent frost-white cards (`rgba(255, 255, 255, 0.78)`) with `backdrop-filter: blur(12px)` and hairline borders.
-- **Motion:** Subtle Framer Motion transitions (card entrance float, spring checkmark, numeric credit roll-up, and a soft peach glow pulse when crossing 75%).
+- **Surfaces:** Raised and recessed dark controls use consistent, soft dual shadows rather than hard borders.
+- **Motion:** Framer Motion handles subtle card entrances and quote transitions; stopwatch timing uses `performance.now()` and `requestAnimationFrame`.
+- **Client-only additions:** Stopwatch, local clock, and quote rotation do not read or write Supabase data.
 
 ---
 

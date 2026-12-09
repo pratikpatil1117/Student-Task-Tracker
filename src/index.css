@@ -563,7 +563,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .watch-arc-track { stroke: var(--soft-highlight); }
 .watch-arc-progress { stroke: var(--smoke); stroke-linecap: round; transition: stroke-dasharray 0.5s ease, stroke 0.3s ease; }
 .period-evening .watch-arc-progress, .period-night .watch-arc-progress { stroke: var(--cherry); }
-.watch-face { display: none; }
+.watch-face { display: grid; place-items: center; color: var(--smoke); }
+.period-evening .watch-face, .period-night .watch-face { color: var(--cherry); }
 .watch-copy { min-width: 0; display: grid; gap: 3px; }
 .watch-time { font: 700 13px/1.1 'DM Sans', sans-serif; font-variant-numeric: tabular-nums; letter-spacing: 0.3px; white-space: nowrap; color: var(--text); }
 .watch-meta { display: flex; align-items: center; gap: 6px; color: var(--smoke); font-size: 10px; white-space: nowrap; }
@@ -827,9 +828,11 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .focus-content { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 22px; padding: 24px 0 30px; }
   .focus-title-block { margin-bottom: 12px; }
   .focus-title-block h1 { margin: 6px 0 10px; font-size: 23px; }
+  .focus-label-field input { height: 44px; }
   .timer-ring { width: min(250px, 66vw); margin-bottom: 14px; }
   .timer-digits { font-size: clamp(29px, 8vw, 38px); }
   .focus-mode-controls { min-height: 44px; }
+  .focus-mode-toggle button, .focus-presets button { min-height: 44px; }
   .focus-actions { margin-top: 14px; gap: 8px; }
   .focus-reset-button, .focus-lap-button, .focus-start-button { min-height: 48px; padding: 0 11px; }
   .focus-start-button { min-width: 116px; }
