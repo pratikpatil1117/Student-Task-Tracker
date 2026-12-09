@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useSpring } from 'framer-motion';
 import { CalendarDays, Check, ChevronRight, Flame, LogOut, Sparkles, Target } from 'lucide-react';
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import CalendarPanel from './components/CalendarPanel';
+import BrandLogo from './components/BrandLogo';
 import DayDrawer from './components/DayDrawer';
+import FocusStopwatch, { FocusStopwatchLauncher } from './components/FocusStopwatch';
+import MotivationalQuoteBar from './components/MotivationalQuoteBar';
+import RealTimeWatch from './components/RealTimeWatch';
 import TaskPanel from './components/TaskPanel';
 import { localDateKey, periodKey } from './lib/dates';
 import type { Cadence, DailyLog, Profile, Task } from './lib/database.types';
@@ -44,7 +48,7 @@ function LoginPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: 'easeOut' }}
       >
-        <span className="brand-mark login-brand"><Sparkles size={21} /></span>
+        <BrandLogo className="brand-mark login-brand" />
         <span className="eyebrow">YOUR SPACE TO GROW</span>
         <h1>Make today<br /><em>count.</em></h1>
         <p>Build small, steady habits. Celebrate every bit of progress along the way.</p>
@@ -95,6 +99,7 @@ function Dashboard({ session }: { session: Session }) {
   const [error, setError] = useState('');
   const [signingOut, setSigningOut] = useState(false);
   const [milestonePulse, setMilestonePulse] = useState(false);
+  const [focusOpen, setFocusOpen] = useState(false);
   const previousGoal = useRef<boolean | null>(null);
   const navigate = useNavigate();
 
@@ -208,9 +213,10 @@ function Dashboard({ session }: { session: Session }) {
     <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="/" aria-label="Daylight home">
-          <span className="brand-mark"><Sparkles size={18} /></span>
+          <BrandLogo className="brand-mark" />
           <span>daylight<span className="brand-period">.</span></span>
         </a>
+        <RealTimeWatch />
         <div className="header-note"><span className="header-sun" /> A little progress, every day.</div>
         <div className="header-actions">
           <div className={`streak-pill ${milestonePulse ? 'milestone-pulse' : ''}`} title="Current daily streak">
@@ -243,6 +249,8 @@ function Dashboard({ session }: { session: Session }) {
             <strong>75%</strong>
           </div>
         </section>
+
+        <FocusStopwatchLauncher onOpen={() => setFocusOpen(true)} />
 
         {error && (
           <div className="error-banner" role="alert">
@@ -285,6 +293,7 @@ function Dashboard({ session }: { session: Session }) {
             </div>
           </div>
         )}
+        {!loading && <MotivationalQuoteBar />}
       </main>
 
       <nav className="mobile-nav" aria-label="Main navigation">
@@ -297,6 +306,9 @@ function Dashboard({ session }: { session: Session }) {
       </nav>
 
       <DayDrawer date={selectedDate} userId={user.id} onClose={() => setSelectedDate(null)} />
+      <AnimatePresence>
+        {focusOpen && <FocusStopwatch onClose={() => setFocusOpen(false)} />}
+      </AnimatePresence>
     </div>
   );
 }
@@ -322,7 +334,7 @@ export default function App() {
     return (
       <main className="config-page">
         <div className="glass-card config-card">
-          <span className="brand-mark"><Sparkles size={19} /></span>
+          <BrandLogo className="brand-mark" />
           <h1>Connect your Supabase project</h1>
           <p>Copy <code>.env.example</code> to <code>.env</code>, then add your project URL and anon key to get started.</p>
         </div>
